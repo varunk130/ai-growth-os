@@ -144,7 +144,7 @@ The seam returns a `source` (`curated-library` | `model`) that surfaces in the t
 
 ## Swap synthetic data for a real source
 
-The runtime only depends on the typed shape in `src/lib/dataset-types.ts` (`FunnelData`). To use real data:
+The runtime depends only on the typed shape in `src/lib/dataset-types.ts` (`FunnelData`). To use real data:
 
 1. Produce a `FunnelData` object from your warehouse/analytics (daily signups, activation events, WAU, weekly cohorts, channel spend/CAC) — for example a small ETL that writes `data/funnel.json`, or a server route that returns the same shape.
 2. Point `src/lib/dataset.ts` at it (replace the JSON import).
