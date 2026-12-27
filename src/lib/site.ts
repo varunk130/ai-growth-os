@@ -5,8 +5,7 @@ export const SITE = {
   thesis: "Founding growth isn't campaigns. It's a compounding experiment loop.",
   subthesis: "Compound runs that loop — and shows its work.",
   author: "Varun Kulkarni",
-  github: "https://github.com/varunk130/compound",
-  liveUrl: "https://compound-growth.vercel.app",
+  github: "https://github.com/varunk130/ai-growth-os",
   product: "Adaptive SDK",
 };
 

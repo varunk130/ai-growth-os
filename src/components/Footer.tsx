@@ -1,4 +1,4 @@
-import { Github, ExternalLink } from "lucide-react";
+import { Github } from "lucide-react";
 import { Logo } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
@@ -20,10 +20,6 @@ export function Footer() {
           <span aria-hidden>·</span>
           <a href={SITE.github} target="_blank" rel="noreferrer" className="link-quiet inline-flex items-center gap-1">
             <Github className="h-3.5 w-3.5" /> GitHub
-          </a>
-          <span aria-hidden>·</span>
-          <a href={SITE.liveUrl} target="_blank" rel="noreferrer" className="link-quiet inline-flex items-center gap-1">
-            <ExternalLink className="h-3.5 w-3.5" /> Live demo
           </a>
         </p>
       </div>
