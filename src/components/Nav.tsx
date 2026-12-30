@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, Play } from "lucide-react";
 import { Logo } from "@/components/ui";
 import { NAV_LINKS } from "@/lib/site";
@@ -10,6 +10,15 @@ import { NAV_LINKS } from "@/lib/site";
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -45,6 +54,7 @@ export function Nav() {
           className="focusable rounded-md p-2 text-slate-300 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           aria-label="Toggle menu"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -52,7 +62,7 @@ export function Nav() {
       </nav>
 
       {open && (
-        <div className="border-t border-white/[0.06] bg-ink md:hidden">
+        <div id="mobile-menu" className="border-t border-white/[0.06] bg-ink md:hidden">
           <div className="container-px flex flex-col py-3">
             {NAV_LINKS.map((l) => (
               <Link
